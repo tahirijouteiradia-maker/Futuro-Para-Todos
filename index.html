@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Futuro Para Todos — Aprender para soñar, soñar para vencer</title>
+  <meta name="description" content="ONG Futuro Para Todos — educación, orientación y oportunidades para niños, jóvenes y familias." />
+
+  <style>
+    :root{
+      --green-900:#143a2e;
+      --green-700:#3a6c3f;
+      --beige:#e8d9ca;
+      --ink:#0b0f0d;         /* noir doux */
+      --paper:#f3efe9;       /* fond doux (pas blanc) */
+      --card:#fbf7f1;        /* blanc cassé */
+      --muted:#5b6a63;
+      --border: rgba(20,58,46,.18);
+      --shadow: 0 10px 30px rgba(0,0,0,.10);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1160px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(58,108,63,.14), transparent 60%),
+        radial-gradient(900px 520px at 90% 10%, rgba(20,58,46,.12), transparent 55%),
+        linear-gradient(180deg, var(--paper), #efe7dd);
+      line-height:1.55;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
+    .topbar{
+      background: rgba(20,58,46,.10);
+      border-bottom:1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar .wrap{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 20px;
+      gap:12px;
+      font-size:14px;
+      color: rgba(11,15,13,.85);
+    }
+    .crumb{
+      display:flex; align-items:center; gap:10px;
+    }
+    .homebadge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(251,247,241,.55);
+    }
+    .homeicon{width:16px; height:16px; display:inline-block}
+
+    header{
+      position:sticky; top:0;
+      z-index:50;
+      background: rgba(243,239,233,.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 240px;
+    }
+    .logo{
+      width:44px; height:44px;
+      border-radius:12px;
+      object-fit:cover;
+      border:1px solid var(--border);
+      background: var(--card);
+    }
+    .brand h1{
+      margin:0;
+      font-size:16px;
+      line-height:1.15;
+      letter-spacing:.2px;
+    }
+    .brand .tagline{
+      margin:2px 0 0;
+      font-size:12px;
+      color: var(--muted);
+    }
+
+    nav{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    nav a{
+      text-decoration:none;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:10px;
+      color: rgba(11,15,13,.88);
+    }
+    nav a:hover{
+      background: rgba(58,108,63,.12);
+    }
+    .cta{
+      display:flex; align-items:center; gap:10px;
+      margin-left:8px;
+    }
+    .btn{
+      cursor:pointer;
+      border:1px solid rgba(20,58,46,.25);
+      background: linear-gradient(180deg, rgba(20,58,46,.96), rgba(20,58,46,.90));
+      color: #fff;
+      padding:10px 14px;
+      border-radius: 999px;
+      font-weight: 650;
+      font-size:14px;
+      box-shadow: 0 8px 18px rgba(20,58,46,.20);
+    }
+    .btn:hover{filter:brightness(1.03)}
+    .btn.secondary{
+      background: rgba(251,247,241,.70);
+      color: var(--green-900);
+      border-color: rgba(20,58,46,.25);
+      box-shadow:none;
+    }
+
+    .notice{
+      display:none;
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      background: rgba(11,15,13,.92);
+      color:#fff;
+      padding:12px 14px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-width:min(420px, calc(100% - 36px));
+      font-size:14px;
+    }
+    .notice strong{color:var(--beige)}
+
+    .hero{
+      padding: 34px 0 10px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items:stretch;
+    }
+    .hero-card{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(251,247,241,.66);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card .inner{padding:22px;}
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(232,217,202,.55);
+      color: var(--green-900);
+      font-weight:650;
+      font-size:13px;
+    }
+    .title{
+      margin:14px 0 10px;
+      font-size:42px;
+      line-height:1.1;
+      letter-spacing:-.5px;
+    }
+    .subtitle{
+      margin:0;
+      font-size:16px;
+      color: rgba(11,15,13,.78);
+      max-width: 62ch;
+    }
+    .hero-actions{
+      margin-top:18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(243,239,233,.85);
+      font-size:14px;
+      color: rgba(11,15,13,.86);
+    }
+
+    .media{
+      display:grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+    }
+    .video-box{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: rgba(251,247,241,.66);
+      box-shadow: var(--shadow);
+      min-height: 220px;
+    }
+    .video-box video{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      background:#000;
+    }
+    .poster-box{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: rgba(251,247,241,.66);
+      box-shadow: var(--shadow);
+      min-height: 240px;
+    }
+    .poster-box img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+    }
+
+    .section{
+      padding: 28px 0;
+    }
+    .section h2{
+      margin:0 0 10px;
+      font-size:26px;
+      letter-spacing:-.2px;
+    }
+    .section p{
+      margin:0 0 12px;
+      color: rgba(11,15,13,.78);
+    }
+    .divider{
+      height:1px;
+      background: var(--border);
+      margin: 8px 0 0;
+    }
+
+    /* Dashboard (style ONU-like grid) */
+    .dashboard{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .dash-item{
+      text-decoration:none;
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding:14px 14px 12px;
+      background: rgba(251,247,241,.70);
+      box-shadow: 0 10px 20px rgba(0,0,0,.06);
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .dash-item:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px rgba(0,0,0,.10);
+      background: rgba(232,217,202,.45);
+    }
+    .dash-item .label{
+      font-weight: 800;
+      color: var(--green-900);
+      font-size: 14px;
+      margin-bottom:6px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+    }
+    .dash-item .desc{
+      margin:0;
+      color: rgba(11,15,13,.74);
+      font-size: 13px;
+      line-height:1.35;
+    }
+    .badge{
+      font-size:12px;
+      font-weight:700;
+      color:#fff;
+      background: var(--green-700);
+      padding:4px 8px;
+      border-radius:999px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .card{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(251,247,241,.72);
+      box-shadow: 0 12px 24px rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+    .card .pad{padding:18px}
+    .card h3{
+      margin:0 0 8px;
+      font-size:18px;
+      letter-spacing:-.1px;
+      color: var(--green-900);
+    }
+    .card ul{margin:0; padding-left: 18px; color: rgba(11,15,13,.78)}
+    .card li{margin:6px 0}
+    .media-img{
+      width:100%; height:240px;
+      object-fit:cover;
+      display:block;
+      border-top:1px solid var(--border);
+    }
+
+    .cards-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    /* Form */
+    form{
+      display:grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label{
+      font-size:13px;
+      color: rgba(11,15,13,.80);
+      font-weight: 650;
+      display:block;
+      margin-bottom:6px;
+    }
+    input, select, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(20,58,46,.25);
+      background: rgba(243,239,233,.85);
+      color: var(--ink);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(58,108,63,.7);
+      box-shadow: 0 0 0 4px rgba(58,108,63,.15);
+    }
+    textarea{min-height:110px; resize:vertical}
+    .help{
+      font-size:12px;
+      color: rgba(11,15,13,.65);
+      margin: 4px 0 0;
+    }
+    .submitbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .toast{
+      display:none;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(58,108,63,.35);
+      background: rgba(58,108,63,.12);
+      color: rgba(11,15,13,.85);
+      font-size: 13px;
+    }
+
+    footer{
+      padding: 22px 0 40px;
+      border-top:1px solid var(--border);
+      background: rgba(20,58,46,.06);
+      margin-top: 20px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 18px;
+      align-items:start;
+    }
+    .footer-grid a{
+      display:block;
+      text-decoration:none;
+      color: rgba(11,15,13,.78);
+      padding:6px 0;
+    }
+    .footer-grid a:hover{color: var(--green-900)}
+    .mini{
+      color: rgba(11,15,13,.65);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .dashboard{grid-template-columns: repeat(2, 1fr);}
+      .grid-2{grid-template-columns: 1fr;}
+      .cards-3{grid-template-columns: 1fr;}
+      .footer-grid{grid-template-columns: 1fr;}
+      nav{justify-content:flex-start}
+      .title{font-size: 34px;}
+    }
+    @media (max-width: 520px){
+      .dashboard{grid-template-columns: 1fr;}
+      .row{grid-template-columns: 1fr;}
+    }
+  
+
+/* ===== Fix vidéo cliquable + placements ===== */
+.hero-card, .hero-media { position: relative; }
+.hero-media video { position: relative; z-index: 5; pointer-events: auto; }
+.kids-lineart, .kids-anim { pointer-events: none !important; z-index: 1; }
+a, button { position: relative; z-index: 6; }
+
+/* Dashboard number (Voluntariado 4 etc.) alignment */
+.dash-item{ position:relative; }
+.dash-item .label{ position:relative; padding-right:40px; }
+.dash-item .badge{
+  position:absolute; right:0; top:0;
+  min-width:28px; height:28px;
+  border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center;
+  line-height:1; padding:0;
+}
+@media (max-width:520px){
+  .dash-item .label{ padding-right:0; }
+  .dash-item .badge{ position:static; margin-left:auto; }
+}
+
+/* Animated counters (numbers) */
+.num[data-target]{ font-variant-numeric: tabular-nums; }
+
+
+
+/* ===== Fix images visibility & framing ===== */
+img{
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+.image-block, .photo-block{
+  width:100%;
+  min-height:260px;
+}
+
+.image-block img,
+.photo-block img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* Ensure program cards images are visible */
+.card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:14px;
+}
+
+/* Hero media sizing */
+.hero video{
+  width:100%;
+  max-height:420px;
+  object-fit:cover;
+}
+.hero img{
+  width:100%;
+  max-height:420px;
+  object-fit:cover;
+}
+
+
+
+/* ===== Video fullscreen fix ===== */
+.hero video{
+  width:100%;
+  height:auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain; /* IMPORTANT for fullscreen */
+  background: #000;
+}
+
+/* Force proper fullscreen behavior across browsers */
+video::-webkit-media-controls-fullscreen-button { display: block; }
+video:fullscreen,
+video:-webkit-full-screen,
+video:-moz-full-screen,
+video:-ms-fullscreen{
+  width:100vw !important;
+  height:100vh !important;
+  object-fit: contain !important;
+  background: #000;
+}
+
+
+
+/* ===== Asilah gallery ===== */
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap:16px;
+  margin-top:18px;
+}
+.gallery figure{
+  margin:0;
+  background: var(--card);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow: var(--shadow, 0 10px 25px rgba(0,0,0,.12));
+}
+.gallery img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+}
+.gallery figcaption{
+  padding:12px 14px;
+  font-size:14px;
+  color: rgba(11,15,13,.85);
+}
+
+
+
+/* ===== Header logo size tweak ===== */
+.header-inner .brand img,
+.brand img{
+  width:56px !important;
+  height:auto !important;
+}
+@media (max-width: 520px){
+  .header-inner .brand img,
+  .brand img{ width:48px !important; }
+}
+
+
+
+/* ===== Dropdown nav ===== */
+nav.nav-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.nav-item{position:relative}
+.nav-item>a{padding:8px 10px;border-radius:10px;text-decoration:none}
+.submenu{
+  position:absolute; top:42px; left:0;
+  min-width:240px; padding:10px;
+  border-radius:14px; border:1px solid var(--border, rgba(0,0,0,.12));
+  background: rgba(243,239,233,.92);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow, 0 10px 25px rgba(0,0,0,.15));
+  display:none; z-index:90;
+}
+.submenu a{display:block;padding:8px 10px;border-radius:10px;font-size:14px;color:rgba(11,15,13,.88);text-decoration:none}
+.submenu a:hover{background: rgba(58,108,63,.12);}
+.nav-item:hover .submenu, .nav-item:focus-within .submenu{display:block;}
+
+
+
+/* ===== Header logo x2 ===== */
+.header-inner .brand img,
+.brand img{
+  width:112px !important; /* 2x previous 56px */
+  height:auto !important;
+}
+@media (max-width: 520px){
+  .header-inner .brand img,
+  .brand img{ width:96px !important; }
+}
+
+
+
+/* ===== Better framing for Recursos y Apoyo en el terreno ===== */
+img[src*="recursos_realidad"]{
+  object-fit: contain !important;
+  background: #000;
+  padding: 10px;
+}
+
+
+
+/* ===== Recursos split layout ===== */
+.recursos-split{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:24px;
+  align-items:center;
+}
+@media (max-width: 800px){
+  .recursos-split{
+    grid-template-columns: 1fr;
+  }
+}
+.recursos-split .text{
+  font-size:16px;
+  line-height:1.6;
+}
+
+
+
+/* ===== Ajustement final Recursos (sans bandes noires) ===== */
+.recursos-split{
+  grid-template-columns: 1.1fr 0.9fr; /* photo légèrement plus grande */
+}
+.recursos-split img{
+  width:100%;
+  height:420px;
+  object-fit:cover; /* plus de bords noirs */
+}
+.recursos-split .text{
+  height:420px;             /* même hauteur que la photo */
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+
+
+/* ===== Ajustement Recursos : image zoom + texte plus petit ===== */
+.recursos-split{
+  grid-template-columns: 1.2fr 0.8fr; /* image plus large que le texte */
+}
+
+.recursos-split img{
+  width:100%;
+  height:440px;
+  object-fit:cover;
+  object-position:center;
+  transform: scale(1.08); /* léger zoom pour supprimer toute bordure */
+}
+
+.recursos-split .text{
+  height:440px;
+  font-size:15px;      /* texte légèrement plus petit */
+  line-height:1.55;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+
+
+/* ===== FIX Recursos section (no black borders, clean crop) ===== */
+.recursos-split{ 
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+}
+.recursos-split .media{
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: transparent; /* no black */
+}
+.recursos-split .media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center;
+  transform: scale(1.03); /* tiny zoom without borders */
+  background: transparent !important;
+  padding: 0 !important;
+}
+/* In case an older rule targets this image */
+img[src*="recursos_realidad"]{
+  object-fit: cover !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.recursos-split .text{
+  font-size: 14px;
+  line-height: 1.45;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+
+
+/* ===== Recursos: photo vraiment plus grande + texte plus petit ===== */
+.recursos-split{
+  grid-template-columns: 1.25fr 0.75fr !important;
+  gap: 22px !important;
+  align-items: stretch !important;
+}
+.recursos-split .media{
+  height: 520px !important;          /* PLUS GRAND */
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  background: transparent !important; /* NO BLACK */
+}
+.recursos-split .media img{
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: scale(1.12) !important; /* zoom plus fort */
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  display: block !important;
+}
+/* Force remove any old rule that added black/padding */
+img[src*="recursos_realidad"]{
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.recursos-split .text{
+  font-size: 13px !important;        /* TEXTE PLUS PETIT */
+  line-height: 1.42 !important;
+  height: 520px !important;          /* même hauteur que la photo */
+  overflow: auto !important;         /* si trop long, scroll discret */
+  padding-right: 6px;
+}
+
+
+
+/* ===== Centrage vertical image avec le texte ===== */
+.recursos-split{
+  align-items: center !important; /* centre image + texte ensemble */
+}
+.recursos-split .media{
+  margin-top: 20px; /* descend légèrement l’image */
+}
+
+
+
+/* ===== Centrage VRAI (image + texte) dans Recursos ===== */
+.recursos-split{
+  align-items: center !important;   /* centre les 2 colonnes sur l'axe vertical */
+}
+.recursos-split .media{
+  margin-top: 0 !important;         /* annule tout décalage */
+}
+/* Centre le contenu texte dans sa colonne */
+.recursos-split .text{
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;  /* centre verticalement */
+  height: 520px !important;            /* même hauteur que l'image */
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+
+
+/* ===== Recursos : image seule centrée ===== */
+.recursos-split{
+  grid-template-columns: 1fr !important;
+  justify-items: center !important;
+}
+.recursos-split .media{
+  width: 100%;
+  max-width: 900px;
+  height: 520px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.recursos-split .media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.05);
+}
+
+
+
+/* ===== Recursos : supprimer espace inutile + image plus grande ===== */
+#recursos, .recursos-section{
+  padding-bottom: 0 !important;
+}
+
+.recursos-split{
+  margin-bottom: 0 !important;
+}
+
+.recursos-split .media{
+  max-width: 1200px !important;  /* image plus large */
+  height: 600px !important;      /* image plus haute */
+}
+
+.recursos-split .media img{
+  transform: scale(1.08) !important;
+}
+
+</style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="crumb">
+        <span class="homebadge" aria-label="Bienvenidos a nuestra ONG">
+          <svg class="homeicon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-10.5Z" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <span>Bienvenidos a nuestra ONG</span>
+        </span>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span style="color:rgba(11,15,13,.75);">Contacto:</span>
+        <strong style="color:var(--green-900);">212-456-789-013</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap">
+      <div class="header-inner">
+        <div class="brand">
+          <!-- Assets folder expected -->
+          <img class="logo" src="logo.jpg" alt="Logo Futuro Para Todos" />
+          <div>
+            <h1>Futuro Para Todos</h1>
+            <div class="tagline">Aprender para soñar, soñar para vencer</div>
+          </div>
+        </div>
+
+        
+<nav class="nav-wrap" aria-label="Menú principal">
+  <div class="nav-item">
+    <a href="#sobre">Sobre Nosotros</a>
+    <div class="submenu" role="menu">
+      <a href="#sobre">Quiénes somos</a>
+      <a href="#sobre">Nuestro equipo</a>
+      <a href="#sobre">Valores y filosofía</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#programas">Programas</a>
+    <div class="submenu" role="menu">
+      <a href="#programas">Becas y orientación</a>
+      <a href="#programas">Niños (6–15)</a>
+      <a href="#programas">Empleo juvenil</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#asilah">Asilah</a>
+    <div class="submenu" role="menu">
+      <a href="#asilah">Nuestro territorio</a>
+      <a href="#mapa">Mapa</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#voluntariado">Voluntariado</a>
+    <div class="submenu" role="menu">
+      <a href="#voluntariado">Oportunidades</a>
+      <a href="#voluntariado-form">Formulario</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#donaciones">Cómo Ayudar</a>
+    <div class="submenu" role="menu">
+      <a href="#donaciones">Donaciones</a>
+      <a href="#donaciones">Eventos solidarios</a>
+      <a href="#donaciones">Empresas y RSE</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#impacto-cifras">Impacto</a>
+    <div class="submenu" role="menu">
+      <a href="#impacto-cifras">Cifras clave</a>
+      <a href="#impacto">Resultados</a>
+    </div>
+  </div>
+
+  
+</nav>
+
+
+        <div class="cta">
+          <button class="btn secondary" id="btnContact2" type="button">Contáctanos</button>
+          <button class="btn" onclick="document.querySelector('#voluntariado').scrollIntoView({behavior:'smooth'})" type="button">
+            Inscribirme
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating notice -->
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+  <!-- Hero -->
+  <main class="wrap">
+    <section class="hero" id="inicio">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="inner">
+            <span class="kicker">ONG · Educación · Oportunidades</span>
+            <h2 class="title">Construimos oportunidades reales para niños, jóvenes y familias</h2>
+            <p class="subtitle">
+              Apoyo escolar, orientación profesional, recursos educativos y programas de inserción:
+              trabajamos con escuelas, universidades y empresas locales para abrir caminos hacia un futuro más estable.
+            </p>
+
+            <div class="hero-actions">
+              <span class="pill">📍 Intervención escolar y comunitaria</span>
+              <span class="pill">🎓 Becas y orientación universitaria</span>
+              <span class="pill">💼 Inserción laboral juvenil</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Dashboard -->
+            <div class="dashboard" aria-label="Tablero interactivo">
+              <a class="dash-item" href="#sobre">
+                <div class="label"><span>Sobre Nosotros</span>
+</div>
+                <p class="desc">Historia, misión, equipo y valores.</p>
+              </a>
+              <a class="dash-item" href="#programas">
+                <div class="label"><span>Programas Educativos</span>
+</div>
+                <p class="desc">Universidad, educación básica/digital y empleo juvenil.</p>
+              </a>
+              <a class="dash-item" href="#familias">
+                <div class="label"><span>Familias y Comunidad</span>
+</div>
+                <p class="desc">Acompañamiento familiar y actividades comunitarias.</p>
+              </a>
+              <a class="dash-item" href="#voluntariado">
+                <div class="label"><span>Voluntariado</span>
+</div>
+                <p class="desc">Mentoring, apoyo escolar y formación.</p>
+              </a>
+              <a class="dash-item" href="#donaciones">
+                <div class="label"><span>Cómo Ayudar</span>
+</div>
+                <p class="desc">Donaciones, eventos solidarios y alianzas.</p>
+              </a>
+              <a class="dash-item" href="#noticias">
+                <div class="label"><span>Noticias y Eventos</span>
+</div>
+                <p class="desc">Ferias de empleo, talleres y concursos.</p>
+              </a>
+              <a class="dash-item" href="#colaboraciones">
+                <div class="label"><span>Colaboraciones</span>
+</div>
+                <p class="desc">Universidades, empresas y centros educativos.</p>
+              </a>
+              <a class="dash-item" href="#impacto">
+                <div class="label"><span>Resultados e Impacto</span>
+</div>
+                <p class="desc">Historias de éxito e indicadores clave.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="media">
+          <div class="video-box" aria-label="Video de la ONG">
+            <video controls playsinline preload="metadata" poster="video_miniature.jpg">
+              <source src="video.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="poster-box" aria-label="Afiche principal">
+            <img src="familias_realidad.webp" alt="Afiche Futuro Para Todos" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="section" id="sobre">
+      <h2>Sobre nuestra ONG</h2>
+      <p>
+        Nuestra ONG es un proyecto dedicado a mejorar la educación y las oportunidades de vida de los niños y jóvenes
+        en situación de vulnerabilidad. Actuamos tanto en el ámbito escolar como familiar, ofreciendo apoyo educativo,
+        orientación profesional y acceso a recursos que les permiten construir un futuro más estable y prometedor.
+      </p>
+      <p>
+        Nuestra ONG desarrolla programas para niños de 6 a 15 años y jóvenes de 17 a 25 años, en colaboración con escuelas,
+        universidades y empresas locales, mediante talleres, ferias de empleo y programas de mentoring. Gracias a este enfoque integral,
+        fortalecemos capacidades, confianza y empleabilidad, involucrando a toda la comunidad.
+      </p>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <div class="pad">
+            <h3>Quiénes somos</h3>
+            <p>Una red de voluntarios, coordinadores y colaboradores que trabaja con objetivos concretos y medibles.</p>
+            <ul>
+              <li>Apoyo escolar y recursos educativos</li>
+              <li>Orientación académica y profesional</li>
+              <li>Programas comunitarios accesibles</li>
+            </ul>
+          </div>
+          <img class="media-img" src="ninos_realidad.jpg" alt="Niños y comunidad" />
+        </div>
+
+        <div class="card">
+          <div class="pad">
+            <h3>Valores y filosofía</h3>
+            <ul>
+              <li><strong>Educación:</strong> base del cambio sostenible</li>
+              <li><strong>Igualdad:</strong> oportunidades para todos</li>
+              <li><strong>Dignidad:</strong> acompañamiento respetuoso</li>
+              <li><strong>Impacto:</strong> acciones útiles y medibles</li>
+            </ul>
+            <p class="help">Trabajamos con un enfoque práctico, cercano y orientado a resultados.</p>
+          </div>
+          <img class="media-img" src="aprendizaje_realidad.jpg" alt="Aprendizaje y valores" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Programas -->
+    <section class="section" id="programas">
+      <h2>Programas Educativos</h2>
+      <p>Programas adaptados a diferentes edades y necesidades: escuela, universidad y empleo.</p>
+
+      <div class="cards-3" style="margin-top:12px;">
+        <div class="card">
+          <div class="pad">
+            <h3>Apoyo universitario</h3>
+            <ul>
+              <li>Orientación escolar y profesional</li>
+              <li>Preparación de documentos y visados</li>
+              <li>Becas y seguimiento académico</li>
+              <li>Colaboraciones (UIR, UM6P, LaSalle…)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="pad">
+            <h3>Educación básica y digital</h3>
+            <ul>
+              <li>Lectura y escritura (6–15 años)</li>
+              <li>Apoyo escolar en escuelas públicas</li>
+              <li>Material escolar y reutilización de libros</li>
+              <li>Sala digital y tecnología responsable</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="pad">
+            <h3>Empleo juvenil</h3>
+            <ul>
+              <li>Orientación (17–25 años)</li>
+              <li>Ferias de empleo con empresas locales</li>
+              <li>Talleres de CV en vídeo y mentoring</li>
+              <li>Formación: marketing, hostelería, informática</li>
+              <li>Línea para padres sobre profesiones modernas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="pad">
+          <h3>Recursos en acción</h3>
+          <p>Apoyo concreto en el terreno: materiales, acompañamiento y actividades educativas en escuelas y barrios.</p>
+        </div>
+        
+<div class="recursos-split">
+  <div class="media"><div class="media"><img src="recursos_realidad.jpg" alt="Recursos y apoyo en el terreno"></div>
+</div>
+  
+</div>
+
+      </div>
+    </section>
+
+    <!-- Familias -->
+    <section class="section" id="familias">
+      <h2>Familias y Comunidad</h2>
+      <p>
+        Acompañamos a las familias para reforzar la estabilidad y la continuidad educativa.
+        Trabajamos con sensibilización, orientación y talleres comunitarios.
+      </p>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <div class="pad">
+            <h3>Apoyo a padres</h3>
+            <p>Orientación para acceder a empleo estable y comprender oportunidades de formación.</p>
+            <ul>
+              <li>Orientación familiar sobre educación y profesiones</li>
+              <li>Consejos prácticos para la continuidad escolar</li>
+              <li>Puentes con actores locales</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="pad">
+            <h3>Actividades comunitarias</h3>
+            <p>Talleres accesibles para fortalecer confianza, habilidades y motivación.</p>
+            <ul>
+              <li>Talleres en barrios y escuelas</li>
+              <li>Actividades educativas y comunitarias</li>
+              <li>Apoyo psicoeducativo básico (orientación)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voluntariado -->
+    <section class="section" id="voluntariado">
+      <h2>Voluntariado</h2>
+      <p>
+        Únete como voluntario/a: mentoring, apoyo escolar, talleres y acompañamiento. Te contactaremos para coordinar
+        disponibilidad, formación y seguimiento.
+      </p>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <div class="pad">
+            <h3>¿Cómo puedes ayudar?</h3>
+            <ul>
+              <li>Apoyo escolar (6–15 años)</li>
+              <li>Mentoring y orientación (17–25 años)</li>
+              <li>Talleres: CV, habilidades digitales, preparación</li>
+              <li>Organización de eventos solidarios</li>
+              <li>Logística y comunicación</li>
+            </ul>
+            <p class="help">No necesitas experiencia previa: ofrecemos formación y seguimiento.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="pad">
+            <h3>Formulario de inscripción</h3>
+
+            <form id="volForm" novalidate>
+              <div class="row">
+                <div>
+                  <label for="nombre">Nombre</label>
+                  <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre" />
+                </div>
+                <div>
+                  <label for="apellido">Apellido</label>
+                  <input id="apellido" name="apellido" type="text" autocomplete="family-name" required placeholder="Tu apellido" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com" />
+                </div>
+                <div>
+                  <label for="telefono">Teléfono</label>
+                  <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+212 ..." />
+                </div>
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="area">Área de interés</label>
+                  <select id="area" name="area" required>
+                    <option value="" selected disabled>Selecciona una opción</option>
+                    <option>Apoyo escolar (6–15)</option>
+                    <option>Mentoring (17–25)</option>
+                    <option>Talleres (CV / digital)</option>
+                    <option>Eventos solidarios</option>
+                    <option>Comunicación / redes</option>
+                    <option>Logística</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="disponibilidad">Disponibilidad</label>
+                  <select id="disponibilidad" name="disponibilidad" required>
+                    <option value="" selected disabled>Selecciona</option>
+                    <option>1–2 h / semana</option>
+                    <option>3–5 h / semana</option>
+                    <option>Fines de semana</option>
+                    <option>Flexible</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="mensaje">Cuéntanos un poco</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Experiencia, motivación, habilidades, idiomas…"></textarea>
+                <p class="help">Este formulario está en modo demo. Para envío real, se conecta a un backend/servicio.</p>
+              </div>
+
+              <div class="submitbar">
+                <button class="btn" type="submit">Enviar solicitud</button>
+                <button class="btn secondary" type="button" id="btnContact">Contáctanos</button>
+                <span class="toast" id="toast">✅ Solicitud enviada (demo).</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donaciones -->
+    <section class="section" id="donaciones">
+      <h2>Cómo Ayudar / Donaciones</h2>
+      <p>Tu apoyo financia recursos, becas, talleres y acompañamiento.</p>
+
+      <div class="cards-3" style="margin-top:12px;">
+        <div class="card"><div class="pad">
+          <h3>Donaciones individuales</h3>
+          <p>Ayuda directa para material escolar, transporte y recursos educativos.</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3>Eventos solidarios</h3>
+          <p>Participa en actividades y campañas para sostener programas en el terreno.</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3>Empresas y RSE</h3>
+          <p>Acuerdos con empresas para becas, recursos y mentoría profesional.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- Noticias -->
+    <section class="section" id="noticias">
+      <h2>Noticias y Eventos</h2>
+      <p>Actualidad de nuestras acciones: ferias, talleres, concursos y actividades en escuelas y barrios.</p>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <div class="pad">
+            <h3>Próximas actividades</h3>
+            <ul>
+              <li>Ferias de empleo con empresas locales</li>
+              <li>Talleres de CV en vídeo</li>
+              <li>Actividades educativas en escuelas públicas</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="pad">
+            <h3>Noticias destacadas</h3>
+            <ul>
+              <li>Nuevos talleres de educación digital responsable</li>
+              <li>Programa de becas y seguimiento académico</li>
+              <li>Mentoring para jóvenes recién titulados</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colaboraciones -->
+    <section class="section" id="colaboraciones">
+      <h2>Colaboraciones</h2>
+      <p>Trabajamos en red con universidades, empresas locales y centros educativos.</p>
+
+      <div class="cards-3" style="margin-top:12px;">
+        <div class="card"><div class="pad">
+          <h3>Universidades</h3>
+          <p>Colaboraciones en Marruecos y España (orientación, becas, acompañamiento).</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3>Empresas y startups</h3>
+          <p>Ferias de empleo, mentoring, talleres y oportunidades de inserción.</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3>Centros educativos</h3>
+          <p>Intervención en escuelas públicas y privadas con apoyo escolar y recursos.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- Impacto -->
+    <section class="section" id="impacto">
+      <h2>Resultados e Impacto</h2>
+      <p>
+        Medimos el impacto con indicadores claros: número de beneficiarios, progreso educativo, inserciones y testimonios.
+      </p>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <div class="pad">
+            <h3>Historias de éxito</h3>
+            <p>Ejemplos reales de progreso escolar, acceso a oportunidades y orientación efectiva.</p>
+            <ul>
+              <li>Mejoras en lectura/escritura y rendimiento</li>
+              <li>Acceso a recursos escolares</li>
+              <li>Inserción profesional y mentoring</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="pad">
+            <h3>Indicadores (ejemplo)</h3>
+            <ul>
+              <li><strong>Niños (6–15):</strong> apoyo escolar y digital</li>
+              <li><strong>Jóvenes (17–25):</strong> orientación y empleo</li>
+              <li><strong>Familias:</strong> sensibilización y acompañamiento</li>
+            </ul>
+            <p class="help">Aquí puedes añadir cifras exactas cuando las tengas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+<!-- ================= MAPA ================= -->
+
+<section class="section reveal" id="asilah">
+  <div class="section-title">
+    <h2>Asilah: nuestro territorio</h2>
+    <p>Trabajamos con escuelas y actores locales en Asilah y alrededores para crear oportunidades educativas y comunitarias.</p>
+  </div>
+
+  <div class="gallery">
+    <figure>
+      <img src="ajial_zelis.jpg" alt="Colegio Ajial Zelis">
+      <figcaption><strong>Colegio Ajial Zelis</strong><br>Centro educativo colaborador.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="art_in_asilah.jpg" alt="Art in Asilah">
+      <figcaption><strong>Vida cultural en Asilah</strong><br>Actividades y apertura al mundo.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="asilah_vista.jpg" alt="Vista de Asilah">
+      <figcaption><strong>Asilah</strong><br>Un entorno inspirador para aprender y crecer.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="mapa">
+  <h2>Mapa de escuelas y universidades asociadas</h2>
+  <p>
+    Intervenimos en escuelas públicas y colaboramos con universidades para ampliar
+    las oportunidades educativas de los jóvenes.
+  </p>
+
+  <div id="map" style="
+    height:360px;
+    border-radius:18px;
+    border:1px solid rgba(20,58,46,.18);
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+  "></div>
+
+  <ul style="margin-top:12px;color:rgba(11,15,13,.78)">
+    <li><strong>Asilah</strong> – Escuelas públicas (zona de intervención)</li>
+    <li><strong>UIR – Rabat</strong> – Universidad asociada</li>
+    <li><strong>UM6P</strong> – Colaboración en búsqueda</li>
+    <li><strong>LaSalle</strong> – Colaboración en búsqueda</li>
+  </ul>
+</section>
+
+<!-- ================= IMPACTO ================= -->
+<section class="section" id="impacto-cifras">
+  <h2>Cifras clave de impacto</h2>
+  <p>
+    Nuestro proyecto actúa sobre la educación, la orientación y la inserción profesional
+    para romper el círculo de la pobreza de manera duradera.
+  </p>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin-top:14px;
+  ">
+    <div class="card"><div class="pad">
+      <h3 style="font-size:28px" class="num" data-target="100" data-suffix=""></h3>
+      <p>Niños alfabetizados y acompañados durante 2 años</p>
+    </div></div>
+
+    <div class="card"><div class="pad">
+      <h3 style="font-size:28px" class="num" data-target="30" data-suffix=" / año"></h3>
+      <p>Niños en apoyo escolar y educación digital</p>
+    </div></div>
+
+    <div class="card"><div class="pad">
+      <h3 style="font-size:28px" class="num" data-target="50" data-suffix=" / año"></h3>
+      <p>Jóvenes orientados hacia empleo o formación</p>
+    </div></div>
+
+    <div class="card"><div class="pad">
+      <h3 style="font-size:28px" class="num" data-target="25000" data-suffix=" €"></h3>
+      <p>Presupuesto total para becas y orientación (2 años)</p>
+    </div></div>
+  </div>
+</section>
+
+</main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img class="logo" src="logo.jpg" alt="Logo Futuro Para Todos" />
+            <div>
+              <strong style="color:var(--green-900)">Futuro Para Todos</strong>
+              <div class="mini">Aprender para soñar, soñar para vencer</div>
+            </div>
+          </div>
+          <div class="mini">Contacto: <strong>212-456-789-013</strong></div>
+          <div class="mini">© <span id="year"></span> Futuro Para Todos</div>
+        </div>
+
+        <div>
+          <strong style="color:var(--green-900)">Menú</strong>
+          <a href="#sobre">Sobre Nosotros</a>
+          <a href="#programas">Programas</a>
+          <a href="#familias">Familias y Comunidad</a>
+          <a href="#voluntariado">Voluntariado</a>
+        </div>
+
+        <div>
+          <strong style="color:var(--green-900)">Acción</strong>
+          <a href="#donaciones">Cómo Ayudar / Donaciones</a>
+          <a href="#noticias">Noticias y Eventos</a>
+          <a href="#colaboraciones">Colaboraciones</a>
+          <a href="#impacto">Resultados e Impacto</a>
+          <button class="btn" id="btnContact3" type="button" style="margin-top:10px;">Contáctanos</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const number = "212-456-789-013";
+    const notice = document.getElementById('notice');
+
+    function showNotice(msg){
+      notice.innerHTML = msg;
+      notice.style.display = 'block';
+      clearTimeout(window.__nt);
+      window.__nt = setTimeout(() => {
+        notice.style.display = 'none';
+      }, 4200);
+    }
+
+    ["btnContact","btnContact2","btnContact3"].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el){
+        el.addEventListener('click', () => {
+          showNotice(`📞 <strong>${number}</strong> — Puedes llamarnos o escribirnos.`);
+        });
+      }
+    });
+
+    const form = document.getElementById('volForm');
+    const toast = document.getElementById('toast');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const requiredIds = ["nombre","apellido","email","area","disponibilidad"];
+      let ok = true;
+
+      requiredIds.forEach(id=>{
+        const field = document.getElementById(id);
+        if(!field.value || field.value.trim() === ""){
+          ok = false;
+          field.style.borderColor = "rgba(220, 53, 69, .75)";
+        }else{
+          field.style.borderColor = "rgba(20,58,46,.25)";
+        }
+      });
+
+      if(!ok){
+        showNotice("⚠️ Por favor, completa los campos obligatorios del formulario.");
+        return;
+      }
+
+      toast.style.display = "inline-flex";
+      showNotice("✅ Gracias. Hemos recibido tu solicitud (demo).");
+      form.reset();
+      setTimeout(()=> toast.style.display="none", 7000);
+    });
+  </script>
+
+<!-- ================= LEAFLET MAP ================= -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const map = L.map('map').setView([34.02, -6.83], 6);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  L.marker([35.465, -6.034]).addTo(map)
+    .bindPopup("Asilah – Escuelas públicas");
+
+  L.marker([33.997, -6.849]).addTo(map)
+    .bindPopup("UIR – Universidad Internacional de Rabat");
+
+  L.marker([32.226, -7.939]).addTo(map)
+    .bindPopup("UM6P – Benguerir");
+
+  L.marker([33.589, -7.603]).addTo(map)
+    .bindPopup("LaSalle – Marruecos");
+</script>
+
+
+<script>
+(function(){
+  const nums = document.querySelectorAll('.num[data-target]');
+  if(!nums.length) return;
+
+  const fmt = (n)=> n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const animate = (el)=>{
+    const target = Number(el.dataset.target || "0");
+    const suffix = el.dataset.suffix || "";
+    const duration = 1200;
+    const start = performance.now();
+    const step = (t)=>{
+      const p = Math.min(1, (t-start)/duration);
+      const eased = 1 - Math.pow(1-p, 3);
+      const val = Math.floor(target * eased);
+      el.textContent = fmt(val) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = fmt(target) + suffix;
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        nums.forEach(animate);
+        io.disconnect();
+      }
+    });
+  }, {threshold:0.35});
+
+  const anchor = document.querySelector('#impacto-cifras') || document.querySelector('#impacto') || nums[0].closest('section');
+  if(anchor) io.observe(anchor);
+  else nums.forEach(animate);
+})();
+</script>
+
+</body>
+</html>
